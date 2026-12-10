@@ -2,6 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .app-shell {
+    --mobile-nav-gap: 0.625rem;
+    --mobile-nav-height: 3.5rem;
+    --mobile-nav-inset: 0px;
+    --app-bottom-inset: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (max-width: 1023.98px) {
+    .app-shell {
+      --mobile-nav-inset: calc(
+        var(--mobile-nav-height) + 2 * var(--mobile-nav-gap) + env(safe-area-inset-bottom, 0px)
+      );
+      --app-bottom-inset: var(--mobile-nav-inset);
+    }
+
+    /* Dá espaço ao teclado enquanto a pessoa escreve no Assistente. */
+    .app-shell:has(#assistant-question:focus) {
+      --mobile-nav-inset: 0px;
+      --app-bottom-inset: env(safe-area-inset-bottom, 0px);
+    }
+
+    .app-shell:has(#assistant-question:focus) .mobile-navigation {
+      display: none;
+    }
+  }
+
+  .mobile-navigation {
+    right: calc(var(--mobile-nav-gap) + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--mobile-nav-gap) + env(safe-area-inset-bottom, 0px));
+    left: calc(var(--mobile-nav-gap) + env(safe-area-inset-left, 0px));
+    min-height: var(--mobile-nav-height);
+    background-color: rgb(var(--surface));
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .mobile-navigation {
+      background-color: rgb(var(--surface) / 0.86);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .mobile-navigation {
+      background-color: rgb(var(--surface));
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  .mobile-navigation-sheet {
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - max(1rem, env(safe-area-inset-top, 0px)));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  }
+}
+
 @layer base {
   /* Tokens do flowly · Mono. Claro é o padrão; o escuro vale quando a pessoa
      escolhe "Escuro" (`data-theme="dark"`, posto antes da primeira pintura por

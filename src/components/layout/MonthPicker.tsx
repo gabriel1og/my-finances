@@ -8,16 +8,15 @@ import { Popover } from '@/components/ui/Popover';
 import { currentMonth } from '@/lib/format';
 
 /**
- * Navegação de mês da sidebar: setas para o mês vizinho e um popover para
- * saltos longos. Usa a mesma `MonthGrid` dos campos de formulário — o seletor
- * de mês é um só no projeto, em dois enquadramentos.
+ * Navegação de mês no cabeçalho, com setas para o mês vizinho e uma grade
+ * para saltos mais longos.
  */
-export function MonthPicker({ compact = false }: { compact?: boolean }) {
+export function MonthPicker({ fallbackMonth = null }: { fallbackMonth?: string | null }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
 
-  const month = params.get('month') ?? currentMonth();
+  const month = params.get('month') ?? fallbackMonth ?? currentMonth();
   const selectedYear = Number(month.slice(0, 4));
   const selectedMonth = Number(month.slice(5, 7));
 
@@ -50,32 +49,31 @@ export function MonthPicker({ compact = false }: { compact?: boolean }) {
     setOpen((value) => !value);
   }
 
-  // MM/AA — o nome por extenso não cabe ao lado do logo, nem nos 64px da
-  // sidebar recolhida.
+  // O mês por extenso fica disponível para leitores de tela.
   const label = `${month.slice(5, 7)}/${month.slice(2, 4)}`;
   const fullLabel = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' }).format(
     new Date(`${month.slice(0, 7)}-01T12:00:00`),
   );
 
+  function chooseMonth(next: string) {
+    goTo(next);
+    setOpen(false);
+    triggerRef.current?.focus({ preventScroll: true });
+  }
+
   return (
-    // Cápsula: setas e rótulo lidos como um controle só, não como três
-    // elementos soltos ao lado do logo.
     <div
       ref={containerRef}
-      className={`bg-green relative flex items-center border border-border bg-surfaceAlt ${
-        compact ? 'rounded-full px-1 py-1' : 'rounded-md px-2 py-2'
-      }`}
+      className="relative flex items-center rounded-lg border border-border bg-surfaceAlt"
     >
       <button
+        type="button"
         onClick={() => shift(-1)}
-        className={`rounded-full leading-none text-textSecondary transition-colors hover:bg-surface hover:text-textPrimary ${
-          compact ? 'px-0.5 pb-0.5' : 'px-1 pb-1'
-        }`}
+        className="h-11 w-11 rounded-lg text-lg leading-none text-textSecondary hover:bg-surface hover:text-textPrimary lg:h-8 lg:w-8"
         aria-label="Mês anterior"
       >
         ‹
       </button>
-
       <button
         ref={triggerRef}
         type="button"
@@ -83,23 +81,18 @@ export function MonthPicker({ compact = false }: { compact?: boolean }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={`Mês selecionado: ${fullLabel}. Escolher outro mês`}
-        className={`num rounded-full px-1 text-center text-textPrimary transition-colors hover:bg-surface ${
-          open ? 'bg-surface' : ''
-        } ${compact ? 'min-w-[34px] text-3xs' : 'min-w-[46px] text-xs'}`}
+        className="num h-11 min-w-11 rounded-lg px-0.5 text-center text-xs hover:bg-surface aria-expanded:bg-surface lg:h-8 lg:min-w-12"
       >
         {label}
       </button>
-
       <button
+        type="button"
         onClick={() => shift(1)}
-        className={`rounded-full leading-none text-textSecondary transition-colors hover:bg-surface hover:text-textPrimary ${
-          compact ? 'px-0.5 pb-0.5' : 'px-1 pb-1'
-        }`}
+        className="h-11 w-11 rounded-lg text-lg leading-none text-textSecondary hover:bg-surface hover:text-textPrimary lg:h-8 lg:w-8"
         aria-label="Próximo mês"
       >
         ›
       </button>
-
       <Popover
         open={open}
         onClose={() => setOpen(false)}
@@ -114,19 +107,13 @@ export function MonthPicker({ compact = false }: { compact?: boolean }) {
           selectedMonth={selectedMonth}
           currentYear={currentYear}
           currentMonth={currentMonthNumber}
-          onSelect={(monthNumber) => {
-            goTo(`${year}-${String(monthNumber).padStart(2, '0')}-01`);
-            setOpen(false);
-          }}
+          onSelect={(monthNumber) =>
+            chooseMonth(`${year}-${String(monthNumber).padStart(2, '0')}-01`)
+          }
         />
-
         <button
           type="button"
-          onClick={() => {
-            setYear(currentYear);
-            goTo(today);
-            setOpen(false);
-          }}
+          onClick={() => chooseMonth(today)}
           className="mt-3 w-full rounded-md border border-border py-1.5 text-xs text-textSecondary transition-colors hover:border-borderHover hover:text-textPrimary"
         >
           Mês atual

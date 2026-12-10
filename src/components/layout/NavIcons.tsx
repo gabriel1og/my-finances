@@ -13,7 +13,6 @@ import {
   Ellipsis,
   Landmark,
   LayoutDashboard,
-  Menu,
   PanelLeftClose,
   PanelLeftOpen,
   Pencil,
@@ -47,7 +46,6 @@ export const ForecastIcon = icon(Telescope);
 export const ReportsIcon = icon(ChartPie);
 export const SettingsIcon = icon(Settings);
 export const AssistantIcon = icon(Sparkles);
-export const MenuIcon = icon(Menu);
 export const CloseIcon = icon(X);
 export const CollapseIcon = icon(PanelLeftClose);
 export const ExpandIcon = icon(PanelLeftOpen);

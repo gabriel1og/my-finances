@@ -31,9 +31,9 @@ describe('Sidebar — expandida', () => {
 });
 
 describe('Sidebar — recolhida', () => {
-  it('traz o seletor de mês de volta, porque o cabeçalho o esconde nessa largura', () => {
+  it('deixa o seletor de mês no cabeçalho mesmo quando recolhida', () => {
     renderWithProviders(<Sidebar collapsed user={user} />);
-    expect(monthPicker()).toBeInTheDocument();
+    expect(monthPicker()).not.toBeInTheDocument();
   });
 
   it('reduz a conta ao avatar, ainda clicável', () => {
@@ -51,25 +51,6 @@ describe('Sidebar — recolhida', () => {
   });
 });
 
-describe('Sidebar — drawer', () => {
-  it('mostra o seletor de mês e o cartão completo', () => {
-    renderWithProviders(<Sidebar variant="drawer" user={user} />);
-
-    expect(monthPicker()).toBeInTheDocument();
-    expect(screen.getByText('gabriel@exemplo.com')).toBeInTheDocument();
-  });
-
-  it('avisa o pai ao navegar, para o drawer fechar', async () => {
-    const onNavigate = vi.fn();
-    const { user: session } = renderWithProviders(
-      <Sidebar variant="drawer" user={user} onNavigate={onNavigate} />,
-    );
-
-    await session.click(screen.getByRole('link', { name: 'Relatórios' }));
-    expect(onNavigate).toHaveBeenCalled();
-  });
-});
-
 describe('AppShell', () => {
   it('renderiza cabeçalho, conteúdo e menu', () => {
     renderWithProviders(
@@ -80,22 +61,7 @@ describe('AppShell', () => {
 
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
     expect(screen.getByText('conteúdo da página')).toBeInTheDocument();
-  });
-
-  it('abre e fecha o drawer pelo cabeçalho', async () => {
-    const { user: session } = renderWithProviders(
-      <AppShell user={user}>
-        <p>conteúdo</p>
-      </AppShell>,
-    );
-
-    expect(screen.queryByRole('button', { name: 'Fechar menu' })).not.toBeInTheDocument();
-
-    await session.click(screen.getByRole('button', { name: 'Abrir menu' }));
-    expect(screen.getByRole('button', { name: 'Fechar menu' })).toBeInTheDocument();
-
-    await session.click(screen.getByRole('button', { name: 'Fechar menu' }));
-    expect(screen.queryByRole('button', { name: 'Fechar menu' })).not.toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Navegação mobile' })).toBeInTheDocument();
   });
 
   it('recolher pelo cabeçalho muda a sidebar e guarda a preferência', async () => {
@@ -140,29 +106,5 @@ describe('AppShell', () => {
     ).not.toThrow();
 
     getItem.mockRestore();
-  });
-
-  it('o Esc fecha o drawer', async () => {
-    const { user: session } = renderWithProviders(
-      <AppShell user={user}>
-        <p>conteúdo</p>
-      </AppShell>,
-    );
-
-    await session.click(screen.getByRole('button', { name: 'Abrir menu' }));
-    await session.keyboard('{Escape}');
-
-    expect(screen.queryByRole('button', { name: 'Fechar menu' })).not.toBeInTheDocument();
-  });
-
-  it('o drawer trava o scroll do fundo enquanto aberto', async () => {
-    const { user: session } = renderWithProviders(
-      <AppShell user={user}>
-        <p>conteúdo</p>
-      </AppShell>,
-    );
-
-    await session.click(screen.getByRole('button', { name: 'Abrir menu' }));
-    expect(document.body.style.overflow).toBe('hidden');
   });
 });

@@ -91,9 +91,7 @@ describe('SidebarNav', () => {
 describe('AppHeader', () => {
   it('mostra título e subtítulo da rota atual', () => {
     state.pathname = '/cards';
-    renderWithProviders(
-      <AppHeader onOpenMenu={vi.fn()} collapsed={false} onToggleCollapse={vi.fn()} />,
-    );
+    renderWithProviders(<AppHeader collapsed={false} onToggleCollapse={vi.fn()} />);
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Cartões de crédito');
     expect(screen.getByText('Faturas do mês selecionado')).toBeInTheDocument();
@@ -101,29 +99,17 @@ describe('AppHeader', () => {
 
   it('sub-rota ganha identidade própria, sem herdar o título do pai', () => {
     state.pathname = '/settings/import';
-    renderWithProviders(
-      <AppHeader onOpenMenu={vi.fn()} collapsed={false} onToggleCollapse={vi.fn()} />,
-    );
+    renderWithProviders(<AppHeader collapsed={false} onToggleCollapse={vi.fn()} />);
 
     // "/settings/import" também começa com "/settings": se a busca em
     // NAV_ITEMS viesse primeiro, o título diria "Configurações".
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Importar CSV');
   });
 
-  it('abre o menu no clique do botão', async () => {
-    const onOpenMenu = vi.fn();
-    const { user } = renderWithProviders(
-      <AppHeader onOpenMenu={onOpenMenu} collapsed={false} onToggleCollapse={vi.fn()} />,
-    );
-
-    await user.click(screen.getByRole('button', { name: 'Abrir menu' }));
-    expect(onOpenMenu).toHaveBeenCalledTimes(1);
-  });
-
   it('o botão de recolher anuncia o estado e alterna o rótulo', async () => {
     const onToggleCollapse = vi.fn();
     const { user, rerender } = renderWithProviders(
-      <AppHeader onOpenMenu={vi.fn()} collapsed={false} onToggleCollapse={onToggleCollapse} />,
+      <AppHeader collapsed={false} onToggleCollapse={onToggleCollapse} />,
     );
 
     const button = screen.getByRole('button', { name: 'Recolher menu' });
@@ -131,7 +117,7 @@ describe('AppHeader', () => {
     await user.click(button);
     expect(onToggleCollapse).toHaveBeenCalledTimes(1);
 
-    rerender(<AppHeader onOpenMenu={vi.fn()} collapsed onToggleCollapse={onToggleCollapse} />);
+    rerender(<AppHeader collapsed onToggleCollapse={onToggleCollapse} />);
     expect(screen.getByRole('button', { name: 'Expandir menu' })).toHaveAttribute(
       'aria-pressed',
       'true',

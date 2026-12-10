@@ -21,7 +21,7 @@ export function Modal({
   onClose: () => void;
   title: string;
   children: React.ReactNode;
-  placement?: 'dialog' | 'drawer';
+  placement?: 'dialog' | 'drawer' | 'mobile-sheet';
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
@@ -100,17 +100,21 @@ export function Modal({
   if (!open) return null;
 
   const overlayClass =
-    placement === 'drawer'
-      ? 'items-end justify-center p-0 sm:items-stretch sm:justify-end'
-      : 'items-end justify-center p-0 sm:items-center sm:p-4';
+    placement === 'mobile-sheet'
+      ? 'items-end justify-center lg:hidden'
+      : placement === 'drawer'
+        ? 'items-end justify-center p-0 sm:items-stretch sm:justify-end'
+        : 'items-end justify-center p-0 sm:items-center sm:p-4';
   const panelClass =
-    placement === 'drawer'
-      ? 'max-h-[92vh] w-full overflow-y-auto rounded-t-lg border border-border bg-surface p-5 sm:h-full sm:max-h-none sm:max-w-md sm:rounded-none sm:border-y-0 sm:border-r-0 sm:p-6'
-      : 'max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-lg border border-border bg-surface p-5 sm:max-h-[90vh] sm:rounded-lg sm:p-6';
+    placement === 'mobile-sheet'
+      ? 'mobile-navigation-sheet w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-xl border border-border bg-surface px-4 pt-4 shadow-popover'
+      : placement === 'drawer'
+        ? 'max-h-[92vh] w-full overflow-y-auto rounded-t-xl border border-border bg-surface p-5 sm:h-full sm:max-h-none sm:max-w-md sm:rounded-none sm:border-y-0 sm:border-r-0 sm:p-6'
+        : 'max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-xl border border-border bg-surface p-5 sm:max-h-[90vh] sm:rounded-xl sm:shadow-popover sm:p-6';
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex bg-black/60 ${overlayClass}`}
+      className={`fixed inset-0 z-50 flex bg-overlay ${overlayClass}`}
       onMouseDown={(event) => {
         // Só o clique no fundo fecha; um arraste iniciado dentro do painel não.
         if (event.target === event.currentTarget) onClose();
@@ -121,7 +125,7 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`animate-fadeUp ${panelClass}`}
+        className={`motion-safe:animate-fadeUp ${panelClass}`}
       >
         <div className="flex items-start justify-between gap-4">
           <h2 id={titleId} className="text-base font-medium tracking-tight">
@@ -134,7 +138,7 @@ export function Modal({
             data-modal-close=""
             // Área de toque de 32px com o ícone de 20px: o "×" em texto ficava
             // pequeno demais para acertar, principalmente no celular.
-            className="-mr-1.5 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-textMuted transition-colors hover:bg-surfaceAlt hover:text-textPrimary"
+            className={`-mr-1.5 -mt-1 flex shrink-0 items-center justify-center rounded-md text-textMuted transition-colors hover:bg-surfaceAlt hover:text-textPrimary ${placement === 'mobile-sheet' ? 'h-11 w-11' : 'h-8 w-8'}`}
           >
             <CloseIcon />
           </button>
