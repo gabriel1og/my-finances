@@ -1,10 +1,11 @@
 /**
- * Mesmo símbolo do favicon (`src/app/icon.svg`), agora como componente para
- * poder ser usado na sidebar — antes o estado recolhido mostrava a letra "f"
- * em texto, que era placeholder.
+ * Mesmo símbolo do favicon (`src/app/icon.svg`), como componente para a
+ * sidebar.
  *
- * As cores são fixas, não `currentColor`: o símbolo é a marca, e marca não
- * muda de cor com hover ou estado ativo.
+ * No Mono o "f" de três barras é tinta e papel: quadrado `accent` com as barras
+ * em `onAccent` — preto com barras brancas no claro, o inverso no escuro. As
+ * cores vêm dos tokens e acompanham o tema, mas nunca mudam com hover ou estado
+ * ativo: o símbolo é a marca.
  */
 export function LogoMark({ size = 24 }: { size?: number }) {
   return (
@@ -16,10 +17,10 @@ export function LogoMark({ size = 24 }: { size?: number }) {
       aria-label="flowly"
       className="shrink-0"
     >
-      <rect width="32" height="32" rx="7.5" fill="#5B6EF5" />
-      <rect x="11" y="8" width="4" height="16" rx="1.2" fill="#F2F4FA" />
-      <rect x="11" y="8" width="11" height="4" rx="1.2" fill="#F2F4FA" />
-      <rect x="11" y="14.6" width="8" height="3.6" rx="1.2" fill="#C3CCFF" />
+      <rect width="32" height="32" rx="8" className="fill-accent" />
+      <rect x="11" y="8" width="4" height="16" rx="1.2" className="fill-onAccent" />
+      <rect x="11" y="8" width="11" height="4" rx="1.2" className="fill-onAccent" />
+      <rect x="11" y="14.6" width="8" height="3.6" rx="1.2" className="fill-onAccent/60" />
     </svg>
   );
 }
