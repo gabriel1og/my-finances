@@ -345,10 +345,7 @@ export function ImportWizard({
       />
 
       {/* Rodapé fixo: a decisão fica sempre à vista, mesmo com 200 linhas. */}
-      <div
-        className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-bg/95 backdrop-blur"
-        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
-      >
+      <div className="fixed inset-x-0 bottom-[var(--mobile-nav-inset,0px)] z-20 border-t border-border bg-bg/95 backdrop-blur lg:pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <p className="min-w-0 flex-1 text-xs text-textSecondary">
             <span className="num text-textPrimary">{selectedItems.length}</span> de{' '}

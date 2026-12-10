@@ -4,8 +4,9 @@ import { statementEffect } from '@/lib/card-refunds';
 import { formatPercent } from '@/lib/format';
 import { useMoney } from '@/lib/currency';
 import type { TransactionWithCategory } from '@/types/database.types';
+import { tokenColor } from '@/lib/theme';
 
-const NO_CATEGORY = { id: 'none', name: 'Sem categoria', color: '#4A5070' };
+const NO_CATEGORY = { id: 'none', name: 'Sem categoria', color: tokenColor('textMuted') };
 
 /**
  * O peso de cada categoria dentro da fatura.

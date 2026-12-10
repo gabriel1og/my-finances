@@ -134,7 +134,7 @@ export function MonthGrid({
               className={[
                 'num rounded-md py-2 text-xs transition-colors',
                 isSelected
-                  ? 'bg-accent font-medium text-white'
+                  ? 'bg-accent font-medium text-onAccent'
                   : 'text-textSecondary hover:bg-surfaceAlt hover:text-textPrimary',
                 // O mês corrente ganha contorno, não preenchimento: senão
                 // competiria com o selecionado.

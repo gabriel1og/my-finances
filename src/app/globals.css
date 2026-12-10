@@ -2,9 +2,151 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .app-shell {
+    --mobile-nav-gap: 0.625rem;
+    --mobile-nav-height: 3.5rem;
+    --mobile-nav-inset: 0px;
+    --app-bottom-inset: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (max-width: 1023.98px) {
+    .app-shell {
+      --mobile-nav-inset: calc(
+        var(--mobile-nav-height) + 2 * var(--mobile-nav-gap) + env(safe-area-inset-bottom, 0px)
+      );
+      --app-bottom-inset: var(--mobile-nav-inset);
+    }
+
+    /* Dá espaço ao teclado enquanto a pessoa escreve no Assistente. */
+    .app-shell:has(#assistant-question:focus) {
+      --mobile-nav-inset: 0px;
+      --app-bottom-inset: env(safe-area-inset-bottom, 0px);
+    }
+
+    .app-shell:has(#assistant-question:focus) .mobile-navigation {
+      display: none;
+    }
+  }
+
+  .mobile-navigation {
+    right: calc(var(--mobile-nav-gap) + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--mobile-nav-gap) + env(safe-area-inset-bottom, 0px));
+    left: calc(var(--mobile-nav-gap) + env(safe-area-inset-left, 0px));
+    min-height: var(--mobile-nav-height);
+    background-color: rgb(var(--surface));
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .mobile-navigation {
+      background-color: rgb(var(--surface) / 0.86);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .mobile-navigation {
+      background-color: rgb(var(--surface));
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  .mobile-navigation-sheet {
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - max(1rem, env(safe-area-inset-top, 0px)));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  }
+}
+
 @layer base {
-  html {
+  /* Tokens do flowly · Mono. Claro é o padrão; o escuro vale quando a pessoa
+     escolhe "Escuro" (`data-theme="dark"`, posto antes da primeira pintura por
+     `ThemeScript`) ou quando deixa em "Sistema" e o aparelho está no escuro.
+     Os dois blocos escuros repetem os mesmos valores de propósito: um cobre a
+     escolha explícita, o outro a preferência do sistema.
+     Cores em canais RGB, para os modificadores de opacidade do Tailwind. */
+  :root {
+    color-scheme: light;
+    --bg: 244 244 244;
+    --surface: 255 255 255;
+    --surfaceAlt: 235 235 235;
+    --border: 217 217 217;
+    --borderHover: 189 189 189;
+    --textPrimary: 23 23 23;
+    --textSecondary: 102 102 102;
+    --textMuted: 140 140 140;
+    --accent: 10 10 10;
+    --accentDim: 229 229 229;
+    --onAccent: 255 255 255;
+    --income: 0 122 69;
+    --incomeDim: 226 242 233;
+    --expense: 198 42 50;
+    --expenseDim: 251 231 232;
+    --warning: 143 94 0;
+    --warningDim: 246 236 214;
+    --overlay: rgb(10 10 10 / 0.32);
+    --shadow-popover: 0 12px 32px rgb(23 23 23 / 0.12);
+    --shadow-knob: 0 1px 2px rgb(23 23 23 / 0.1);
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  :root[data-theme='dark'] {
     color-scheme: dark;
+    --bg: 8 9 10;
+    --surface: 21 22 23;
+    --surfaceAlt: 28 29 31;
+    --border: 35 37 42;
+    --borderHover: 52 52 58;
+    --textPrimary: 247 248 248;
+    --textSecondary: 138 143 152;
+    --textMuted: 98 102 109;
+    --accent: 247 248 248;
+    --accentDim: 42 43 46;
+    --onAccent: 8 9 10;
+    --income: 76 195 138;
+    --incomeDim: 15 42 29;
+    --expense: 255 133 138;
+    --expenseDim: 58 21 23;
+    --warning: 239 196 107;
+    --warningDim: 51 40 15;
+    --overlay: rgb(0 0 0 / 0.6);
+    --shadow-popover: 0 12px 32px rgb(0 0 0 / 0.5);
+    --shadow-knob: 0 1px 2px rgb(0 0 0 / 0.4);
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238A8F98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      color-scheme: dark;
+      --bg: 8 9 10;
+      --surface: 21 22 23;
+      --surfaceAlt: 28 29 31;
+      --border: 35 37 42;
+      --borderHover: 52 52 58;
+      --textPrimary: 247 248 248;
+      --textSecondary: 138 143 152;
+      --textMuted: 98 102 109;
+      --accent: 247 248 248;
+      --accentDim: 42 43 46;
+      --onAccent: 8 9 10;
+      --income: 76 195 138;
+      --incomeDim: 15 42 29;
+      --expense: 255 133 138;
+      --expenseDim: 58 21 23;
+      --warning: 239 196 107;
+      --warningDim: 51 40 15;
+      --overlay: rgb(0 0 0 / 0.6);
+      --shadow-popover: 0 12px 32px rgb(0 0 0 / 0.5);
+      --shadow-knob: 0 1px 2px rgb(0 0 0 / 0.4);
+      --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238A8F98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+  }
+
+  html {
     /* Reserva o espaço da barra de rolagem sempre. Sem isto, a barra aparece
        por cima do canto direito quando a página passa a rolar — comendo o
        seletor de mês do cabeçalho — e o conteúdo ainda dança alguns pixels
@@ -35,7 +177,7 @@
      do WebKit, por isso as duas declarações. */
   html {
     scrollbar-width: thin;
-    scrollbar-color: theme('colors.border') transparent;
+    scrollbar-color: rgb(var(--border)) transparent;
   }
 
   *::-webkit-scrollbar {
@@ -74,7 +216,7 @@
   }
 
   *:hover {
-    scrollbar-color: theme('colors.border') transparent;
+    scrollbar-color: rgb(var(--border)) transparent;
   }
 
   ::-webkit-scrollbar {
@@ -94,12 +236,12 @@
   }
 
   :hover::-webkit-scrollbar-thumb {
-    background: theme('colors.border');
+    background: rgb(var(--border));
     background-clip: content-box;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: theme('colors.borderHover');
+    background: rgb(var(--borderHover));
     background-clip: content-box;
   }
 
@@ -118,7 +260,7 @@
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: theme('colors.bg');
+    background: rgb(var(--bg));
   }
 }
 
@@ -130,7 +272,7 @@
   }
 
   .label-caps {
-    @apply text-2xs font-medium uppercase tracking-[0.08em] text-textSecondary;
+    @apply text-3xs font-semibold uppercase tracking-[0.1em] text-textSecondary;
   }
 
   /* O mesmo rótulo, com o tracking apertado e um passo menor: em coluna
@@ -141,7 +283,7 @@
   }
 
   /* Dado numérico: valor, data, percentual, contador.
-     Não é mais monoespaçada — a Inter tem algarismos tabulares (`tnum`), que é
+     Não é monoespaçada — a Geist tem algarismos tabulares (`tnum`), que é
      o que faz coluna de número alinhar. O que se abre mão é do contraste
      visual entre dado e texto corrido, que a mono dava de graça.
      Para diferenciar 0 de O em telas densas, acrescente `slashed-zero`. */
@@ -178,7 +320,7 @@
      dela. */
   .select-base {
     @apply input-base cursor-pointer appearance-none pr-9;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237B82A0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: var(--select-chevron);
     background-repeat: no-repeat;
     background-position: right 0.75rem center;
     background-size: 1rem;
@@ -189,7 +331,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-accent font-medium text-white transition-opacity hover:opacity-90;
+    @apply btn bg-accent font-medium text-onAccent transition-opacity hover:opacity-90;
   }
 
   /* Botão pequeno: antes cada uso escrevia `btn-primary px-3 text-xs`, o que
@@ -199,7 +341,7 @@
   }
 
   .btn-secondary {
-    @apply btn border border-border text-textSecondary hover:border-borderHover hover:text-textPrimary;
+    @apply btn border border-borderHover bg-surface text-textPrimary hover:bg-surfaceAlt;
   }
 
   /* Para áreas onde a barra atrapalha o layout (carrossel de meses, chips

@@ -155,7 +155,7 @@ export function LoginForm({ initialError }: { initialError?: string }) {
 
         <button
           type="submit"
-          className="mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-accent text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-accent text-sm font-medium text-onAccent transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           {status === 'submitting' || status === 'redirecting' ? <Spinner /> : null}
           {submitLabel}

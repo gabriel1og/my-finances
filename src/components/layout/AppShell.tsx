@@ -1,20 +1,20 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { AppHeader } from '@/components/layout/AppHeader';
-import { CloseIcon } from '@/components/layout/NavIcons';
+import { MobileNavigation } from '@/components/layout/MobileNavigation';
 import { Sidebar } from '@/components/layout/Sidebar';
+import { isNavigationActive } from '@/components/layout/navigation';
 
 const STORAGE_KEY = 'flowly:sidebar-collapsed';
 
 /**
  * Casca responsiva.
- * - < 1024px: sidebar sai do fluxo e vira drawer, aberto pelo cabeçalho.
+ * - < 1024px: barra inferior com atalhos e painel Mais.
  * - >= 1024px: sidebar fixa, expandida ou recolhida (preferência salva).
  *
- * O cabeçalho é global e fica acima do conteúdo em qualquer largura: é dele o
- * título da página e o seletor de mês, que valem para o app inteiro.
+ * O título da página e o seletor de mês ficam no cabeçalho global.
  *
  * A preferência de recolhimento é lida depois da montagem para não divergir do
  * HTML do servidor, que não conhece o localStorage.
@@ -26,9 +26,17 @@ export function AppShell({
   children: React.ReactNode;
   user: { name: string | null; email: string | null };
 }) {
-  const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const pathname = usePathname();
+  const urlMonth = useSearchParams().get('month');
+  const [lastMonth, setLastMonth] = useState<string | null>(null);
+  const inSettings = isNavigationActive(pathname, '/settings');
+  const month = urlMonth ?? (inSettings ? lastMonth : null);
+
+  // Configurações tem URL própria, mas visitar a tela não apaga o mês em uso.
+  useEffect(() => {
+    if (urlMonth || !inSettings) setLastMonth(urlMonth);
+  }, [inSettings, urlMonth]);
 
   useEffect(() => {
     try {
@@ -50,73 +58,22 @@ export function AppShell({
     });
   }
 
-  // Navegar fecha o drawer; sem isso ele cobriria a página recém-aberta.
-  useEffect(() => {
-    setDrawerOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (!drawerOpen) return;
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') setDrawerOpen(false);
-    }
-
-    document.addEventListener('keydown', onKeyDown);
-    const { overflow } = document.body.style;
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = overflow;
-    };
-  }, [drawerOpen]);
-
   return (
-    <div className="flex min-h-screen">
+    <div className="app-shell flex min-h-screen">
       {/* Desktop e tablet largo */}
       <div className="sticky top-0 hidden h-screen shrink-0 lg:block">
-        <Sidebar collapsed={collapsed} user={user} />
+        <Sidebar collapsed={collapsed} user={user} fallbackMonth={month} />
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <AppHeader
-          onOpenMenu={() => setDrawerOpen(true)}
-          collapsed={collapsed}
-          onToggleCollapse={toggleCollapse}
-        />
+        <AppHeader collapsed={collapsed} onToggleCollapse={toggleCollapse} fallbackMonth={month} />
 
-        <main
-          className="min-w-0 flex-1 animate-fadeUp px-4 py-5 sm:px-6 lg:px-8 lg:py-7"
-          style={{ paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))' }}
-        >
+        <main className="min-w-0 flex-1 animate-fadeUp px-4 pb-[calc(1.25rem+var(--app-bottom-inset))] pt-5 sm:px-6 lg:px-8 lg:pt-7">
           {children}
         </main>
       </div>
 
-      {drawerOpen ? (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="absolute inset-0 bg-black/60"
-            onClick={() => setDrawerOpen(false)}
-            aria-hidden
-          />
-
-          <div className="relative h-full animate-fadeUp">
-            <Sidebar variant="drawer" onNavigate={() => setDrawerOpen(false)} user={user} />
-            <button
-              onClick={() => setDrawerOpen(false)}
-              aria-label="Fechar menu"
-              // Alinhado ao logo, e abaixo da barra de status do iOS — o
-              // drawer vai até o topo físico da tela.
-              style={{ top: 'calc(1.5rem + env(safe-area-inset-top))' }}
-              className="absolute right-3 z-10 rounded-md p-1 text-textMuted transition-colors hover:text-textPrimary"
-            >
-              <CloseIcon />
-            </button>
-          </div>
-        </div>
-      ) : null}
+      <MobileNavigation user={user} month={month} />
     </div>
   );
 }

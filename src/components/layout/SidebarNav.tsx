@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import type { Route } from 'next';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { NAV_ICONS } from '@/components/layout/NavIcons';
+import { isNavigationActive, navigationHref } from '@/components/layout/navigation';
 import { NAV_ITEMS, NAV_SECTIONS } from '@/lib/constants';
 
 /**
@@ -15,10 +15,10 @@ import { NAV_ITEMS, NAV_SECTIONS } from '@/lib/constants';
  */
 export function SidebarNav({
   collapsed = false,
-  onNavigate,
+  fallbackMonth = null,
 }: {
   collapsed?: boolean;
-  onNavigate?: () => void;
+  fallbackMonth?: string | null;
 }) {
   const [mounted, setMounted] = useState(false);
   const [tip, setTip] = useState<{ label: string; top: number; left: number } | null>(null);
@@ -30,7 +30,7 @@ export function SidebarNav({
 
   const pathname = usePathname();
   const params = useSearchParams();
-  const month = params.get('month');
+  const month = params.get('month') ?? fallbackMonth;
 
   return (
     <nav className="flex flex-col">
@@ -46,20 +46,14 @@ export function SidebarNav({
           )}
 
           {NAV_ITEMS.filter((item) => item.section === section.key).map((item) => {
-            const active = pathname.startsWith(item.href);
-            const href = (
-              month && item.monthAware ? `${item.href}?month=${month}` : item.href
-            ) as Route;
+            const active = isNavigationActive(pathname, item.href);
             const Icon = NAV_ICONS[item.href];
 
             return (
               <Link
                 key={item.href}
-                href={href}
-                onClick={() => {
-                  setTip(null);
-                  onNavigate?.();
-                }}
+                href={navigationHref(item, month)}
+                onClick={() => setTip(null)}
                 // aria-label continua: com o menu recolhido o ícone é a única
                 // identificação, e o tooltip visual não é lido por leitor de tela.
                 aria-label={collapsed ? item.label : undefined}

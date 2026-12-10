@@ -3,6 +3,7 @@
 import { BUDGET_ALERT_THRESHOLD } from '@/lib/constants';
 import { formatPercent } from '@/lib/format';
 import { useMoney } from '@/lib/currency';
+import { tokenColor } from '@/lib/theme';
 
 export function CategoryBar({
   name,
@@ -41,7 +42,7 @@ export function CategoryBar({
           className="h-1 origin-left animate-barGrow rounded-sm"
           style={{
             width: `${Math.max(0, Math.min(pct, 100))}%`,
-            backgroundColor: alert ? '#F5A623' : color,
+            backgroundColor: alert ? tokenColor('warning') : color,
           }}
         />
       </div>

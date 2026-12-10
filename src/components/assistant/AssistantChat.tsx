@@ -186,7 +186,7 @@ export function AssistantChat() {
           </div>
         )}
         <form
-          className="sticky bottom-0 mt-4 rounded-lg border border-border bg-bg p-3"
+          className="sticky bottom-[var(--mobile-nav-inset,0px)] mt-4 rounded-lg border border-border bg-bg p-3"
           onSubmit={(event) => {
             event.preventDefault();
             void chat.submit();

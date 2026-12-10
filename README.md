@@ -25,9 +25,12 @@ src/
 supabase/migrations/  schema, views, and seeds
 ```
 
-## Design System Conventions
+## Design System Conventions (flowly · Mono)
 
-- Color tokens and animations are in `tailwind.config.ts` — always use the classes (`bg-surface`, `text-income`, ...).
-- **JetBrains Mono (`font-mono` / `.num` class) is required for all monetary values, dates, and percentages.**
-- Border-radius: sm 4 / md 8 / lg 12. No glassmorphism, no generic gradients, minimal shadows.
+- Light and dark themes. Color values live as CSS variables in `src/app/globals.css`; `tailwind.config.ts` maps them to classes — always use the classes (`bg-surface`, `text-income`, ...). Outside Tailwind (Recharts, inline styles) use `tokenColor()` from `src/lib/theme.ts`.
+- Mono is black and white: the primary (`accent`) is the ink itself. Color is reserved for money (`income`, `expense`), the budget alert (`warning`) and the person's category colors.
+- The theme is chosen per device in Settings (System / Light / Dark) and applied before first paint by the script in `src/app/layout.tsx`.
+- Geist for all text; numbers, dates and percentages use tabular figures (`.num` / `.money`). Geist Mono only for code.
+- Icons: Lucide (`lucide-react`), stroke 1.5.
+- Border-radius: sm 6 / md 10 / lg 12 / xl 16. Cards are flat (no shadow); only floating layers use `shadow-popover`. Glassmorphism is reserved for the mobile navigation bar. No gradients.
 - Budget alert starting at 85% of the limit (`BUDGET_ALERT_THRESHOLD`).
