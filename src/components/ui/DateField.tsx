@@ -228,7 +228,7 @@ export function DateField({
                 className={[
                   'num rounded-md py-1.5 text-xs transition-colors',
                   isSelected
-                    ? 'bg-accent font-medium text-white'
+                    ? 'bg-accent font-medium text-onAccent'
                     : 'text-textSecondary hover:bg-surfaceAlt hover:text-textPrimary',
                   // Hoje é contorno, não preenchimento — senão brigaria com o
                   // dia selecionado.

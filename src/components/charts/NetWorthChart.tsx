@@ -12,6 +12,7 @@ import {
 import { useMoney } from '@/lib/currency';
 import { formatCompact, formatMonthLabel } from '@/lib/format';
 import type { NetWorthPoint } from '@/types/database.types';
+import { tokenColor } from '@/lib/theme';
 
 export function NetWorthChart({ data }: { data: NetWorthPoint[] }) {
   const money = useMoney();
@@ -27,42 +28,42 @@ export function NetWorthChart({ data }: { data: NetWorthPoint[] }) {
         <AreaChart data={rows}>
           <defs>
             <linearGradient id="netWorthFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#5B6EF5" stopOpacity={0.35} />
-              <stop offset="100%" stopColor="#5B6EF5" stopOpacity={0} />
+              <stop offset="0%" stopColor={tokenColor('accent')} stopOpacity={0.18} />
+              <stop offset="100%" stopColor={tokenColor('accent')} stopOpacity={0} />
             </linearGradient>
           </defs>
 
-          <CartesianGrid stroke="#2A2F45" vertical={false} />
+          <CartesianGrid stroke={tokenColor('border')} vertical={false} />
           <XAxis
             dataKey="month"
-            stroke="#4A5070"
+            stroke={tokenColor('textMuted')}
             tickLine={false}
             axisLine={false}
-            tick={{ fill: '#7B82A0', fontSize: 11 }}
+            tick={{ fill: tokenColor('textSecondary'), fontSize: 11 }}
           />
           <YAxis
-            stroke="#4A5070"
+            stroke={tokenColor('textMuted')}
             tickLine={false}
             axisLine={false}
             width={52}
             tickFormatter={formatCompact}
-            tick={{ fill: '#7B82A0', fontSize: 11 }}
+            tick={{ fill: tokenColor('textSecondary'), fontSize: 11 }}
           />
           <Tooltip
-            cursor={{ stroke: '#3A4060' }}
+            cursor={{ stroke: tokenColor('borderHover') }}
             contentStyle={{
-              background: '#181C27',
-              border: '1px solid #2A2F45',
-              borderRadius: 8,
+              background: tokenColor('surface'),
+              border: `1px solid ${tokenColor('border')}`,
+              borderRadius: 12,
               fontSize: 12,
             }}
-            labelStyle={{ color: '#7B82A0' }}
+            labelStyle={{ color: tokenColor('textSecondary') }}
             formatter={(value: number) => [money(value), 'Saldo acumulado']}
           />
           <Area
             type="monotone"
             dataKey="net"
-            stroke="#5B6EF5"
+            stroke={tokenColor('accent')}
             strokeWidth={2}
             fill="url(#netWorthFill)"
           />

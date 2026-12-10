@@ -3,6 +3,7 @@
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import { useMoney } from '@/lib/currency';
 import type { CategorySpending } from '@/types/database.types';
+import { tokenColor } from '@/lib/theme';
 
 /**
  * Donut da composição de despesas. Só entram categorias com gasto — fatia de
@@ -56,12 +57,12 @@ export function ExpensePie({ data }: { data: CategorySpending[] }) {
                 </Pie>
                 <Tooltip
                   contentStyle={{
-                    background: '#181C27',
-                    border: '1px solid #2A2F45',
-                    borderRadius: 8,
+                    background: tokenColor('surface'),
+                    border: `1px solid ${tokenColor('border')}`,
+                    borderRadius: 12,
                     fontSize: 12,
                   }}
-                  itemStyle={{ color: '#E8EAF0' }}
+                  itemStyle={{ color: tokenColor('textPrimary') }}
                   formatter={(value: number, name) => [money(value), name]}
                 />
               </PieChart>

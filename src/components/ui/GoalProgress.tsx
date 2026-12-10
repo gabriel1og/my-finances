@@ -1,4 +1,5 @@
 import { formatCurrency, formatPercent } from '@/lib/format';
+import { tokenColor } from '@/lib/theme';
 
 /**
  * Duas leituras de meta, com direções opostas:
@@ -31,13 +32,13 @@ export function GoalProgress({
 
   const barColor = isSaving
     ? negative
-      ? '#F05C5C'
-      : '#2ECC9A'
+      ? tokenColor('expense')
+      : tokenColor('income')
     : reached
-      ? '#F05C5C'
+      ? tokenColor('expense')
       : nearLimit
-        ? '#F5A623'
-        : '#5B6EF5';
+        ? tokenColor('warning')
+        : tokenColor('accent');
 
   const width = Math.max(0, Math.min(pct, 100));
 

@@ -42,7 +42,7 @@ export function Toggle({
         <span
           className={[
             'absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full transition-all',
-            checked ? 'left-[14px] bg-white' : 'left-[2px] bg-textMuted',
+            checked ? 'left-[14px] bg-onAccent' : 'left-[2px] bg-textMuted',
           ].join(' ')}
         />
       </span>

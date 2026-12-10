@@ -136,7 +136,7 @@ export function Popover({
         left: position?.left ?? -9999,
         width,
       }}
-      className="fixed z-[60] animate-fadeUp rounded-lg border border-border bg-surface p-3 shadow-lg"
+      className="fixed z-[60] animate-fadeUp rounded-xl border border-border bg-surface p-3 shadow-popover"
     >
       {children}
     </div>,

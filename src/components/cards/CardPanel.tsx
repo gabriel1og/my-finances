@@ -10,6 +10,7 @@ import { archiveCard, deleteCard, restoreCard } from '@/app/(app)/cards/actions'
 import { formatDate } from '@/lib/format';
 import { useMoney } from '@/lib/currency';
 import type { Account, CardStatement, CardStatementItem, CreditCard } from '@/types/database.types';
+import { tokenColor } from '@/lib/theme';
 
 export function CardPanel({
   card,
@@ -120,7 +121,7 @@ export function CardPanel({
               className="h-1 origin-left animate-barGrow rounded-sm"
               style={{
                 width: `${Math.max(0, Math.min(usedPct, 100))}%`,
-                backgroundColor: usedPct >= 85 ? '#F5A623' : card.color,
+                backgroundColor: usedPct >= 85 ? tokenColor('warning') : card.color,
               }}
             />
           </div>

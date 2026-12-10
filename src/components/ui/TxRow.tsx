@@ -12,6 +12,7 @@ import { formatDate } from '@/lib/format';
 import { useMoney } from '@/lib/currency';
 import { RowMenu, RowMenuItem, RowMenuNote } from '@/components/ui/RowMenu';
 import { TagChip } from '@/components/ui/TagChip';
+import { tokenColor } from '@/lib/theme';
 import type {
   Account,
   Category,
@@ -139,7 +140,7 @@ export function TxRow({
             <p className="min-w-0 flex-1 truncate text-xs text-textSecondary">
               <span
                 className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle"
-                style={{ backgroundColor: tx.category?.color ?? '#4A5070' }}
+                style={{ backgroundColor: tx.category?.color ?? tokenColor('textMuted') }}
               />
               {tx.is_transfer ? 'Transferência' : (tx.category?.name ?? 'Sem categoria')}
               {refund && tx.related_purchase_id ? ' · Compra referenciada' : ''}

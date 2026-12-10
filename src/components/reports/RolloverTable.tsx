@@ -2,6 +2,7 @@
 
 import { useMoney } from '@/lib/currency';
 import type { RolloverRow } from '@/lib/rollover';
+import { tokenColor } from '@/lib/theme';
 
 /**
  * Orçamento acumulado das categorias com rollover ligado.
@@ -130,7 +131,7 @@ export function RolloverTable({ rows }: { rows: RolloverRow[] }) {
                       className="h-1 origin-left animate-barGrow rounded-sm"
                       style={{
                         width: `${pct}%`,
-                        backgroundColor: over ? '#F05C5C' : row.color,
+                        backgroundColor: over ? tokenColor('expense') : row.color,
                       }}
                     />
                   </div>
