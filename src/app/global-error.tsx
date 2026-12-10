@@ -12,9 +12,9 @@ export default function GlobalError({
     <html lang="pt-BR">
       <body
         style={{
-          background: '#0F1117',
-          color: '#E8EAF0',
-          fontFamily: 'system-ui, sans-serif',
+          background: '#F4F4F4',
+          color: '#171717',
+          fontFamily: 'Geist, system-ui, sans-serif',
           display: 'flex',
           minHeight: '100vh',
           alignItems: 'center',
@@ -28,9 +28,9 @@ export default function GlobalError({
             style={{
               marginTop: 16,
               padding: '8px 16px',
-              borderRadius: 8,
+              borderRadius: 10,
               border: 'none',
-              background: '#5B6EF5',
+              background: '#0A0A0A',
               color: '#fff',
               fontSize: 14,
               cursor: 'pointer',

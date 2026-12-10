@@ -6,7 +6,7 @@
  *
  * Estratégia: network-first para navegação, com fallback para a casca offline.
  */
-const CACHE = 'flowly-shell-v1';
+const CACHE = 'flowly-shell-v2';
 const OFFLINE_URL = '/offline.html';
 
 self.addEventListener('install', (event) => {
