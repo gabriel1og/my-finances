@@ -12,17 +12,25 @@ Next.js 15 (App Router) · TypeScript · Supabase (auth + Postgres + RLS) · Tai
 ```
 src/
   app/
-    (app)/            layout with sidebar + authenticated routes
+    (app)/            layout with sidebar + mobile navigation + authenticated routes
       dashboard/      KPIs, monthly flow, budget, latest transactions
       transactions/   list with filters + server actions
+      accounts/       account balances and balance history
+      cards/          credit cards; [id]/ shows the statement detail
       categories/     cards with progress bar and 85% alert
+      recurring/      recurring templates to confirm each month
+      forecast/       upcoming months: statements and pending recurring items
       reports/        quarterly summary + expenses by category
-      settings/       goals and preferences
+      assistant/      AI assistant chat over the person's own data
+      settings/       goals and preferences; import/ for CSV import
+    api/              assistant (conversations, messages) and CSV export
+    auth/callback/    OAuth callback
     login/            sign-in / sign-up via Supabase Auth
-  components/         layout, UI, charts, transactions
-  lib/                Supabase (client/server/middleware), format, queries, constants
+  components/         UI and feature components, grouped by area
+  lib/                Supabase (client/server/middleware), domain logic, queries, theme
   types/              database.types.ts
 supabase/migrations/  schema, views, and seeds
+supabase/tests/       SQL tests
 ```
 
 ## Design System Conventions (flowly · Mono)
