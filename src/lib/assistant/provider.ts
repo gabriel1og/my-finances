@@ -50,7 +50,7 @@ export class OpenAIAssistantProvider implements AssistantProvider {
   ): Promise<Response> {
     return this.client.responses.create(
       {
-        model: process.env.OPENAI_MODEL || 'gpt-5-mini',
+        model: process.env.OPENAI_MODEL || 'gpt-6.1-terra',
         store: false,
         input,
         instructions: instructions(this.currency),
@@ -63,7 +63,7 @@ export class OpenAIAssistantProvider implements AssistantProvider {
         parallel_tool_calls: false,
         include: ['reasoning.encrypted_content'],
         max_output_tokens: 6000,
-        reasoning: { effort: 'minimal' },
+        reasoning: { effort: 'low' },
         text: {
           format: {
             type: 'json_schema',
